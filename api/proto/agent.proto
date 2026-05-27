@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package agent.v1;
+
+option go_package = "genie-edgecloud-platform/internal/gen/agentpb;agentpb";
+
+service AgentGateway {
+  rpc RegisterAgent(RegisterAgentRequest) returns (RegisterAgentResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc ClaimTask(ClaimTaskRequest) returns (ClaimTaskResponse);
+  rpc AppendTaskLog(TaskLogRequest) returns (TaskLogResponse);
+  rpc CompleteTask(CompleteTaskRequest) returns (CompleteTaskResponse);
+}
+
+message RegisterAgentRequest {
+  string bootstrap_token = 1;
+  string name = 2;
+  string region = 3;
+  map<string, string> tags = 4;
+  int32 cpu_total = 5;
+  int32 memory_total_mb = 6;
+  string security_level = 7;
+}
+
+message RegisterAgentResponse {
+  string node_id = 1;
+  string agent_token = 2;
+}
+
+message HeartbeatRequest {
+  string node_id = 1;
+  string agent_token = 2;
+  int32 cpu_used = 3;
+  int32 memory_used_mb = 4;
+}
+
+message HeartbeatResponse {
+  string status = 1;
+}
+
+message ClaimTaskRequest {
+  string node_id = 1;
+  string agent_token = 2;
+}
+
+message ClaimTaskResponse {
+  bool available = 1;
+  string task_id = 2;
+  string run_id = 3;
+  string runtime_type = 4;
+  string command = 5;
+}
+
+message TaskLogRequest {
+  string node_id = 1;
+  string agent_token = 2;
+  string task_id = 3;
+  string run_id = 4;
+  string content = 5;
+}
+
+message TaskLogResponse {
+  string status = 1;
+}
+
+message CompleteTaskRequest {
+  string node_id = 1;
+  string agent_token = 2;
+  string task_id = 3;
+  string run_id = 4;
+  string status = 5;
+  string result = 6;
+  string error_message = 7;
+  repeated string logs = 8;
+}
+
+message CompleteTaskResponse {
+  string status = 1;
+}

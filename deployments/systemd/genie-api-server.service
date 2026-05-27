@@ -1,0 +1,14 @@
+[Unit]
+Description=CodeAgent Hub API Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/codeagent-hub
+EnvironmentFile=/opt/codeagent-hub/deployments/env/api-server.env
+ExecStart=/opt/codeagent-hub/bin/api-server
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

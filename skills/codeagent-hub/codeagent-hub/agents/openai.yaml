@@ -1,0 +1,4 @@
+interface:
+  display_name: "CodeAgent Hub"
+  short_description: "Run and evolve the CodeAgent Hub coding-task control plane."
+  default_prompt: "Use the CodeAgent Hub workflow, respect planner/executor/tester/reviewer role boundaries, and prefer existing docs/tests before changing code."

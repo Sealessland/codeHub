@@ -1,0 +1,32 @@
+{
+  "workspace_id": "ws_xxx",
+  "name": "fix-login-timeout",
+  "task_type": "coding_agent_job",
+  "agent_type": "codex",
+  "repo_url": "https://github.com/acme/backend-demo.git",
+  "base_branch": "main",
+  "workdir": "/workspace/backend-demo",
+  "instruction": "Fix login timeout handling and add regression test.",
+  "test_command": "go test ./...",
+  "review_required": true,
+  "target_policy": "edge",
+  "priority": 5,
+  "security_level": "high",
+  "required_tags": {
+    "docker": "true",
+    "git": "true"
+  },
+  "resource": {
+    "cpu": 2,
+    "memory_mb": 2048
+  },
+  "runtime": {
+    "type": "shell",
+    "command": "bash ./scripts/demo/codeagent_hub_stub.sh https://github.com/acme/backend-demo.git codex"
+  },
+  "secret_env": {
+    "OPENAI_API_KEY": "replace-me",
+    "GITHUB_TOKEN": "replace-me"
+  }
+}
+

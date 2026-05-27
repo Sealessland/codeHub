@@ -1,0 +1,26 @@
+{
+  "workspace_id": "ws_xxx",
+  "name": "store-shelf-inspection",
+  "task_type": "store_image_inspection",
+  "model_name": "shelf-checker-v1",
+  "input_uri": "file:///data/store/frame-001.jpg",
+  "target_policy": "edge",
+  "priority": 5,
+  "security_level": "medium",
+  "required_tags": {
+    "camera": "true",
+    "arm64": "true"
+  },
+  "resource": {
+    "cpu": 1,
+    "memory_mb": 256
+  },
+  "runtime": {
+    "type": "shell",
+    "command": "bash ./scripts/demo/store_inspection_stub.sh /data/store/frame-001.jpg"
+  },
+  "secret_env": {
+    "CAMERA_TOKEN": "replace-me"
+  }
+}
+

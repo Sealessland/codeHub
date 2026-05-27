@@ -1,0 +1,14 @@
+[Unit]
+Description=CodeAgent Hub Scheduler
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/codeagent-hub
+EnvironmentFile=/opt/codeagent-hub/deployments/env/scheduler.env
+ExecStart=/opt/codeagent-hub/bin/scheduler
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

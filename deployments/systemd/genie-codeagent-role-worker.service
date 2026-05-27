@@ -1,0 +1,15 @@
+[Unit]
+Description=CodeAgent Hub Role Worker
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/codeagent-hub
+EnvironmentFile=/opt/codeagent-hub/deployments/env/codeagent-role-worker.env
+Environment=CODEAGENT_ROLE=planner
+ExecStart=/opt/codeagent-hub/bin/codeagent-role-worker
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

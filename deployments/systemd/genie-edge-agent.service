@@ -1,0 +1,14 @@
+[Unit]
+Description=CodeAgent Hub Edge Agent
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/codeagent-hub
+EnvironmentFile=/opt/codeagent-hub/deployments/env/edge-agent.env
+ExecStart=/opt/codeagent-hub/bin/edge-agent
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

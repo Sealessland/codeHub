@@ -1,0 +1,14 @@
+FROM golang:1.26 AS build
+WORKDIR /app
+COPY go.mod ./
+COPY go.sum ./
+RUN go mod download
+COPY cmd ./cmd
+COPY internal ./internal
+RUN go build -o /out/edge-agent ./cmd/edge-agent
+
+FROM debian:bookworm-slim
+WORKDIR /app
+COPY --from=build /out/edge-agent /usr/local/bin/edge-agent
+ENTRYPOINT ["/usr/local/bin/edge-agent"]
+

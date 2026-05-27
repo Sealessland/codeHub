@@ -1,0 +1,15 @@
+FROM golang:1.26 AS build
+WORKDIR /app
+COPY go.mod ./
+COPY go.sum ./
+RUN go mod download
+COPY api ./api
+COPY cmd ./cmd
+COPY internal ./internal
+RUN go build -o /out/codeagent-role-worker ./cmd/codeagent-role-worker
+
+FROM debian:bookworm-slim
+WORKDIR /app
+COPY --from=build /out/codeagent-role-worker /usr/local/bin/codeagent-role-worker
+ENTRYPOINT ["/usr/local/bin/codeagent-role-worker"]
+
